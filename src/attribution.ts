@@ -17,4 +17,4 @@ Die Erstellung bzw. der Druck erfolgt unter Verwendung der maschinenlesbaren Fas
 
 export const CATALOG_SOURCES =
   "ICD-10-GM Version 2026, Systematisches Verzeichnis, Metadaten TXT (Stand 12.09.2025) und ClaML (Stand 12.09.2025); " +
-  "OPS Version 2026, Systematisches Verzeichnis, Metadaten TXT (Stand 17.10.2025). Verbindlich ist die PDF-Referenzfassung des BfArM.";
+  "OPS Version 2026, Systematisches Verzeichnis, Metadaten TXT und ClaML (Stand 17.10.2025). Verbindlich ist die PDF-Referenzfassung des BfArM.";

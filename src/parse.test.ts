@@ -1,3 +1,4 @@
+import { analyse, findingsCsv } from "./analyse.ts";
 import { buildIcdCatalog, claMLDaggers, icdKey, isIcdFormat, isOpsFormat, opsKey } from "./catalog.ts";
 import { decode, parseCsv, parseGermanNumber } from "./csv.ts";
 import { kindFromName, readDataset } from "./sec21.ts";
@@ -100,5 +101,27 @@ describe("§ 21 files", () => {
   });
   it("guesses the file kind from its name", () => {
     expect(["FALL.csv", "icd_2026.csv", "OPS.txt", "Entgelte.csv"].map(kindFromName)).toEqual(["FALL", "ICD", "OPS", undefined]);
+  });
+});
+
+describe("analyse and CSV export", () => {
+  const enc = (s: string) => new TextEncoder().encode(s);
+  const files = () => ({ FALL: { name: "FALL.csv", bytes: enc(SAMPLE_FILES.FALL) }, ICD: { name: "ICD.csv", bytes: enc(SAMPLE_FILES.ICD) }, OPS: { name: "OPS.csv", bytes: enc(SAMPLE_FILES.OPS) } });
+
+  it("reads, checks and counts in one step and reports its steps", () => {
+    const steps: string[] = [];
+    const r = analyse(files(), fixtureLookup(), "Test", (s) => steps.push(s));
+    expect(r.cases).toBe(16);
+    expect(r.stats.cases).toBe(16);
+    expect(r.findings.length).toBeGreaterThan(0);
+    expect(steps).toEqual(["Dateien werden gelesen …", "16 Fälle werden geprüft …"]);
+  });
+
+  it("writes semicolon CSV with BOM, quotes and formula guard", () => {
+    const csv = findingsCsv([
+      { rule: "ICD-FORMAT", severity: "Fehler", caseId: "=HYPERLINK(1)", caseKey: "k", message: 'Kode "X;1" ungültig', file: "ICD", line: 4 },
+    ]);
+    expect(csv.startsWith("﻿Fall;Schwere;Regel;Befund;Datei;Zeile\r\n")).toBe(true);
+    expect(csv).toContain(`'=HYPERLINK(1);Fehler;ICD-FORMAT;"Kode ""X;1"" ungültig";ICD;4\r\n`);
   });
 });

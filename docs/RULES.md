@@ -8,7 +8,7 @@ The code is in [`src/rules.ts`](../src/rules.ts); each rule has one triggering a
 | Short name | Document |
 |---|---|
 | ICD meta | BfArM, ICD-10-GM 2026 Metadaten TXT (CSV), `icd10gm2026syst_kodes.txt`, field description in `icd10gm2026syst_metadaten_liesmich.txt` (Stand 12.09.2025) |
-| ICD ClaML | BfArM, ICD-10-GM 2026 ClaML, `icd10gm2026syst_claml_20250912.xml` (only `usage="dagger"` on `Class` elements is used) |
+| ICD ClaML | BfArM, ICD-10-GM 2026 ClaML, `icd10gm2026syst_claml_20250912.xml` (rules use only `usage="dagger"` on `Class` elements; the inclusions, exclusions and notes are shown in the code browser but not used by any rule) |
 | OPS meta | BfArM, OPS 2026 Metadaten TXT (CSV), `ops2026syst_kodes.txt`, field description in `ops2026syst_metadaten_liesmich.txt` (Stand 17.10.2025) |
 | InEK | InEK, *Vereinbarung nach § 21 KHEntgG, Anlage*, Fortschreibung vom 29. April 2026 (`v21-KHEntgG_A-2026_2026_Endfassung_20260429.pdf`): field notes for Datei Fall, ICD, OPS and chapter 3 *Übermittlungsdateien und -formate* |
 

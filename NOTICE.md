@@ -1,8 +1,8 @@
 # Notice: third-party content
 
-The MIT licence in LICENSE covers the code of this repository only. It does **not** cover the classification data in public/data/ (icd10gm2026.json, ops2026.json).
+The MIT licence in LICENSE covers the code of this repository only. It does **not** cover the classification data in public/data/ (icd10gm2026.json, ops2026.json, icd10gm2026-texte.json, ops2026-texte.json).
 
-That data is derived, with verbatim code titles, from the machine-readable ICD-10-GM 2026 and OPS 2026 files of the Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM): Metadaten TXT and ClaML. These are official works under § 5 Abs. 2 UrhG and are passed on under the BfArM Downloadbedingungen (Stand 01.08.2025): § 62 UrhG (no alterations) and § 63 UrhG (source statements) apply. The binding reference edition is the BfArM PDF Systematisches Verzeichnis.
+That data is derived, with verbatim code titles, from the machine-readable ICD-10-GM 2026 and OPS 2026 files of the Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM): Metadaten TXT and ClaML. These are official works under § 5 Abs. 2 UrhG and are passed on under the BfArM Downloadbedingungen (Stand 01.08.2025): § 62 UrhG (no alterations) and § 63 UrhG (source statements) apply. The binding reference edition is the BfArM PDF Systematisches Verzeichnis. The inclusions, exclusions and notes in the *-texte.json files keep the ClaML wording; only the XML markup is turned into plain text, and the few tables are replaced by a pointer to the PDF.
 
 ## Quellenangaben ICD-10-GM (Anhang zu den Downloadbedingungen, Band 1)
 
