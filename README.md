@@ -29,7 +29,8 @@ The catalogue JSON in `public/data/` is generated from the BfArM downloads by `n
 ```powershell
 npm install
 npm run dev        # http://localhost:5173
-npm test           # Vitest: parser, catalogue, search, one triggering and one passing test per rule
+npm test           # Vitest: parser, catalogue, search, one triggering and one passing test per rule,
+                   # and whole datasets checked against the real 2026 catalogue
 npm run build
 npm run test:e2e   # Playwright (first: npx playwright install chromium)
 ```
