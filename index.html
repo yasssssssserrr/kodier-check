@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="ICD-10-GM- und OPS-Kodebrowser und Plausibilitätsprüfung für § 21 KHEntgG-Daten im Browser. Nur synthetische Beispieldaten." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4f5c'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <title>Kodier-Check · ICD-10-GM und OPS 2026</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt springen</a>
+    <header class="top">
+      <div class="wrap">
+        <div>
+          <h1>Kodier-Check</h1>
+          <p class="sub">ICD-10-GM und OPS nachschlagen, § 21-Daten auf Plausibilität prüfen</p>
+        </div>
+        <p class="badge" id="version">ICD-10-GM 2026 · OPS 2026</p>
+      </div>
+    </header>
+    <nav class="wrap tabs" role="tablist" aria-label="Bereiche">
+      <button role="tab" id="tab-browser" aria-controls="panel-browser" aria-selected="true">Kode-Browser</button>
+      <button role="tab" id="tab-check" aria-controls="panel-check" aria-selected="false" tabindex="-1">Fall-Prüfer</button>
+      <button role="tab" id="tab-stats" aria-controls="panel-stats" aria-selected="false" tabindex="-1">Auswertung</button>
+      <button role="tab" id="tab-about" aria-controls="panel-about" aria-selected="false" tabindex="-1">Quellen und Grenzen</button>
+    </nav>
+    <main id="main" class="wrap">
+      <p id="status" class="status" role="status">Kataloge werden geladen …</p>
+      <section role="tabpanel" id="panel-browser" aria-labelledby="tab-browser"></section>
+      <section role="tabpanel" id="panel-check" aria-labelledby="tab-check" hidden></section>
+      <section role="tabpanel" id="panel-stats" aria-labelledby="tab-stats" hidden></section>
+      <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" hidden></section>
+    </main>
+    <footer class="wrap foot">
+      <p>
+        Klassifikationen: ICD-10-GM und OPS Version 2026, herausgegeben vom BfArM im Auftrag des BMG, erstellt unter Verwendung der
+        maschinenlesbaren Fassung des BfArM. Vollständige Quellenangaben unter „Quellen und Grenzen“. Keine DRG-Gruppierung, keine
+        Abrechnungs- oder MD-Prüfung. Code: MIT, Yasser Ibourk.
+      </p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

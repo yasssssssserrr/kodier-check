@@ -1,0 +1,7 @@
+node_modules
+dist
+test-results
+playwright-report
+*.local
+# BfArM source files stay outside the repo; only the generated JSON in public/data is committed
+bfarm/
