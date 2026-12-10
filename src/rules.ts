@@ -165,7 +165,9 @@ function checkProcedures(c: Case, lk: Lookup, emit: Emit) {
       (c.entgeltbereich === "DRG" && (e.validity === "1" || e.validity === "3")) ||
       (c.entgeltbereich === "PSY" && (e.validity === "0" || e.validity === "3"));
     if (invalid) {
-      emit("OPS-ENTGELTSYSTEM", "Fehler", `${e.code} ist im Entgeltbereich ${c.entgeltbereich} nicht gültig (Kennzeichen ${e.validity}).`, "OPS", p.line);
+      // only "3 in DRG" is stated verbatim in the BfArM readme; the other cases are inferred from the list of values
+      const verbatim = c.entgeltbereich === "DRG" && e.validity === "3";
+      emit("OPS-ENTGELTSYSTEM", verbatim ? "Fehler" : "Warnung", `${e.code} ist im Entgeltbereich ${c.entgeltbereich} nicht gültig (Kennzeichen ${e.validity}).`, "OPS", p.line);
     }
     if (e.addOn) addOns.push(e.code);
     else primaryCount++;

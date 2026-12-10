@@ -45,18 +45,16 @@ npm run test:e2e   # Playwright (first: npx playwright install chromium)
 - **Metadata, not the reference edition.** According to BfArM, the PDF Systematisches Verzeichnis takes precedence over the metadata. Inclusions, exclusions and notes are not part of the metadata and are not shown.
 - **Synthetic data only.** The built-in cases are invented (fictitious IK 999999999) and written from the InEK field description. InEK's example files are not used. Do not load real patient data into a public demo, even though nothing is uploaded.
 - **Only FALL, ICD and OPS** are read. The other § 21 files (FAB, Entgelte, …) and fields not needed by a rule are ignored.
-- **Large files** are read whole into memory (limit 300 MB per file) and checked in one pass. Findings are shown 300 at a time.
+- **Large files** are read whole into memory and checked in one pass on the main thread (limit 100 MB per file). Measured in Chrome on a laptop: 100,000 synthetic cases with an 862,500-row ICD file (55 MB) take 1.7 s from file selection to result, with about 550 MB JavaScript heap. The page shows "Prüfung läuft …" meanwhile. Findings are shown 300 at a time.
 
 ## Sources and licence
 
 - **Code:** MIT, Yasser Ibourk.
-- **ICD-10-GM and OPS 2026:** official works of the Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM), used and passed on under the BfArM Downloadbedingungen (Stand 01.08.2025). They are not covered by the MIT licence. Source statements under § 63 UrhG:
+- **ICD-10-GM and OPS 2026** (`public/data/`): official works of the Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM), passed on under the BfArM Downloadbedingungen (Stand 01.08.2025). They are **not** covered by the MIT licence. The required source statements (§ 63 UrhG), quoted verbatim, are in [NOTICE.md](NOTICE.md) and in the app under "Quellen und Grenzen". Short form:
 
-  > ICD-10-GM: Herausgegeben vom Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) im Auftrag des Bundesministeriums für Gesundheit (BMG). Die Erstellung bzw. der Druck erfolgt unter Verwendung der maschinenlesbaren Fassung des Bundesinstituts für Arzneimittel und Medizinprodukte (BfArM). The edition is based on the ICD-10 of the WHO (© WHO 1992) and on ICD-10-AM, First Edition (© Commonwealth of Australia 1998).
-  >
-  > OPS: Herausgegeben vom Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) im Auftrag des Bundesministeriums für Gesundheit (BMG). Die Erstellung bzw. der Druck erfolgt unter Verwendung der maschinenlesbaren Fassung des Bundesinstituts für Arzneimittel und Medizinprodukte (BfArM).
+  > Herausgegeben vom Bundesinstitut für Arzneimittel und Medizinprodukte (BfArM) im Auftrag des Bundesministeriums für Gesundheit (BMG). Die Erstellung bzw. der Druck erfolgt unter Verwendung der maschinenlesbaren Fassung des Bundesinstituts für Arzneimittel und Medizinprodukte (BfArM).
 
-  The full German source statements are shown in the app under "Quellen und Grenzen".
+  ICD-10-GM is based on the ICD-10 of the WHO (© WHO 1992) and on ICD-10-AM, First Edition (© Commonwealth of Australia 1998); see NOTICE.md.
 - **Data layout:** InEK GmbH, Vereinbarung nach § 21 KHEntgG, Anlage, Fortschreibung vom 29. April 2026.
 
 ## Stack

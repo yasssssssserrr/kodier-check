@@ -47,8 +47,9 @@ describe("details", () => {
     expect(ruleIds([clean])).toEqual([]);
   });
 
-  it("flags a § 17b-only code (Feld 13 = 0) in a PSY case", () => {
-    expect(ruleIds([{ bereich: "PSY", ...clean, ops: [["1-632"]] }])).toContain("OPS-ENTGELTSYSTEM");
+  it("OPS-ENTGELTSYSTEM: Fehler only for value 3 in DRG (verbatim), Warnung for inferred cases", () => {
+    const f = checkDataset(dataset([{ ...clean, ops: [["5-448.60"]] }, { id: "F2", ...clean, ops: [["9-607"]] }, { id: "F3", bereich: "PSY", ...clean, ops: [["1-632"]] }]), lk);
+    expect(f.filter((x) => x.rule === "OPS-ENTGELTSYSTEM").map((x) => [x.caseId, x.severity])).toEqual([["F1", "Fehler"], ["F2", "Warnung"], ["F3", "Warnung"]]);
   });
 
   it("uses severity from Feld 24: Muss -> Fehler, Kann -> Warnung", () => {

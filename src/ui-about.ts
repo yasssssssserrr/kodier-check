@@ -15,12 +15,12 @@ export function renderAbout(root: HTMLElement): void {
       h("li", {}, "Nur synthetische Daten. Die Beispielfälle sind erfunden (fiktives IK 999999999)."),
     ),
     h("h3", {}, "Regeln"),
-    h(
+    h("div", { class: "table-scroll" }, h(
       "table",
       { class: "rules" },
       h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Regel"), h("th", { scope: "col" }, "Bedeutung"), h("th", { scope: "col" }, "Quelle"))),
       h("tbody", {}, RULES.map((r) => h("tr", {}, h("td", {}, h("span", { class: "rule-id" }, r.id)), h("td", {}, r.title, r.heuristic ? h("span", { class: "heur" }, "Heuristik") : null), h("td", {}, r.source)))),
-    ),
+    )),
     h("h3", {}, "Datengrundlage"),
     h("p", {}, CATALOG_SOURCES),
     h("p", {}, "Datensatzformat: InEK, Vereinbarung nach § 21 KHEntgG, Anlage, Fortschreibung vom 29. April 2026, Kapitel 3 (Übermittlungsdateien und -formate)."),

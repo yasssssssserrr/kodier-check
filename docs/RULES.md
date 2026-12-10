@@ -38,7 +38,7 @@ The BfArM readme states which metadata violations count as *Muss-Fehler* or *Kan
 | `OPS-NICHT-ENDSTELLIG` | Fehler | OPS meta, field 2 | The code is not terminal. |
 | `OPS-SEITE-FEHLT` | Fehler | OPS meta, field 8 (*Seitenangabe erforderlich*); InEK, *Lokalisation* | The code needs a side but *Lokalisation* is empty. |
 | `LOK-WERT` | Fehler | InEK, *Lokalisation* / *Lokalisation2* (R, L, B) | A *Lokalisation* value other than R, L or B (any case). |
-| `OPS-ENTGELTSYSTEM` | Fehler | OPS meta, field 13 (0 = § 17b, 1 = § 17d, 2 = both, 3 = neither) | DRG case with value 1 or 3; PSY case with value 0 or 3. Other Entgeltbereiche are not checked. |
+| `OPS-ENTGELTSYSTEM` | Fehler for value 3 in DRG, otherwise Warnung | OPS meta, field 13 (0 = § 17b, 1 = § 17d, 2 = both, 3 = neither) | DRG case with value 1 or 3; PSY case with value 0 or 3. Only "3 in DRG" is stated verbatim in the readme ("im Geltungsbereich des G-DRG-Systems (§ 17b KHG) nicht zu verwenden"); the other cases are inferred from the list of values, so they are only a Warnung. Other Entgeltbereiche are not checked. |
 | `OPS-ZUSATZKODE-ALLEIN` | Warnung | OPS meta, field 14 ("nur zusätzlich zu einem Primärkode") | A case has add-on codes but no non-add-on code. This does **not** check that the add-on belongs to a matching primary code. |
 | `OPS-EINMALKODE-MEHRFACH` | Warnung | OPS meta, field 15 ("nur einmal pro stationären Aufenthalt") | The same single-use code appears more than once in a case. |
 

@@ -20,7 +20,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
-:focus-visible { outline: 3px solid #e0a100; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #b35c00; outline-offset: 2px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -104,3 +104,6 @@ details { font-size: .85rem; color: var(--muted); }
 
 pre.credit { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: .4rem; padding: .8rem 1rem; font-family: inherit; font-size: .88rem; }
 .foot { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-block: 1rem 2rem; }
+.table-scroll { overflow-x: auto; }
+.rule-id { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .findings { min-width: 36rem; } }

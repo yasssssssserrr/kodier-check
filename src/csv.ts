@@ -1,6 +1,7 @@
 // CSV reading for the § 21 KHEntgG files: semicolon separated, header row, UTF-8 by specification.
 
-export const MAX_FILE_BYTES = 300 * 1024 * 1024;
+// measured: 100k cases with a 55 MB ICD file take 1.7 s and ~550 MB heap in Chrome; see README "Limits"
+export const MAX_FILE_BYTES = 100 * 1024 * 1024;
 
 export interface Decoded {
   text: string;

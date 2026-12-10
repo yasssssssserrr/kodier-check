@@ -1,5 +1,6 @@
 import type { Lookup } from "./catalog.ts";
 import { fill, fmt, h } from "./dom.ts";
+import { MAX_FILE_BYTES } from "./csv.ts";
 import { checkDataset, ruleById, type Finding, type Severity } from "./rules.ts";
 import { SAMPLE_FILES } from "./samples.ts";
 import { kindFromName, readDataset, type Dataset, type FileKind } from "./sec21.ts";
@@ -53,7 +54,7 @@ export function renderResult(root: HTMLElement, r: Result): void {
   const draw = () => {
     const shown = severity ? r.findings.filter((f) => f.severity === severity) : r.findings;
     fill(body, 
-      shown.length ? findingsTable(shown, limit) : h("p", {}, "Keine Befunde."),
+      shown.length ? h("div", { class: "table-scroll" }, findingsTable(shown, limit)) : h("p", {}, "Keine Befunde."),
       shown.length > limit ? h("button", { type: "button", class: "secondary", onclick: () => { limit += PAGE; draw(); } }, `Weitere ${Math.min(PAGE, shown.length - limit)} anzeigen (${fmt(shown.length - limit)} übrig)`) : null,
     );
   };
@@ -108,8 +109,10 @@ export function renderStats(root: HTMLElement, r: Result | undefined): void {
 export function renderChecker(root: HTMLElement, lk: Lookup, onResult: (r: Result) => void): void {
   const out = h("div", { id: "check-result", "aria-live": "polite" });
   const error = h("p", { class: "error", role: "alert", id: "check-error" });
-  const run = (load: () => { ds: Dataset; source: string }) => {
+  const run = async (load: () => { ds: Dataset; source: string }) => {
     error.textContent = "";
+    fill(out, h("p", { class: "muted" }, "Prüfung läuft …"));
+    await new Promise((r) => setTimeout(r, 0)); // let the busy message paint before the synchronous work
     try {
       const { ds, source } = load();
       const r = { dataset: ds, findings: checkDataset(ds, lk), source };
@@ -124,6 +127,11 @@ export function renderChecker(root: HTMLElement, lk: Lookup, onResult: (r: Resul
   input.addEventListener("change", async () => {
     const list = [...(input.files ?? [])];
     const files: Partial<Record<FileKind, { name: string; bytes: Uint8Array }>> = {};
+    const tooBig = list.find((f) => f.size > MAX_FILE_BYTES);
+    if (tooBig) {
+      error.textContent = `${tooBig.name}: größer als ${MAX_FILE_BYTES / 1024 / 1024} MB, bitte aufteilen.`;
+      return;
+    }
     for (const f of list) {
       const kind = kindFromName(f.name);
       if (kind) files[kind] = { name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) };
