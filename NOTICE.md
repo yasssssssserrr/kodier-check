@@ -25,3 +25,7 @@ Die Erstellung bzw. der Druck erfolgt unter Verwendung der maschinenlesbaren Fas
 ## Synthetic example files
 
 public/beispiel/ contains invented cases (fictitious IK 999999999), written for this project from the InEK field description (Vereinbarung nach § 21 KHEntgG, Anlage, Fortschreibung vom 29.04.2026). No InEK example data is included.
+
+## Schrift / font
+
+The app bundles IBM Plex Sans (via @fontsource/ibm-plex-sans) under the SIL Open Font License 1.1; the licence text is in [public/IBM-Plex-Sans-OFL.txt](public/IBM-Plex-Sans-OFL.txt) and is served with the app. The colour and layout tokens follow the IBM design description in [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT); this project is not affiliated with IBM.

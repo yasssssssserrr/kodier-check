@@ -1,3 +1,6 @@
+import "@fontsource/ibm-plex-sans/latin-300.css";
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
 import "./styles.css";
 import { makeLookup, type IcdCatalog, type OpsCatalog } from "./catalog.ts";
 import type { Texts } from "./claml.ts";
